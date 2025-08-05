@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Bosch Canteen Dashboard</title>
+    <style>
+
+body { margin: 0; font-family: 'Segoe UI', sans-serif; background: #f0f2f5; }
+
+.full-width-line { width: 100%; display: block; height: auto; }
+
+.header-container {
+
+display: flex; justify-content: space-between; align-items: center;
+
+background: white; padding: 12px 20px; box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+
+}
+
+.header-center { text-align: center; flex: 1; }
+
+.dashboard-title { font-size: 22px; color: #004a99; margin: 0; }
+
+.logo-img { height: 60px; }
+
+.location-select { padding: 4px 8px; font-size: 13px; margin-left: 8px; }
+
+.last-updated-headcount {
+
+text-align: center; font-size: 13px; color: #666; margin: 10px 0;
+
+}
+
+.dashboard-grid {
+
+display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px;
+
+}
+
+.baine-marie-container, .shift-meals-container {
+
+background: white; padding: 16px; border-radius: 16px;
+
+box-shadow: 0 0 8px rgba(0,0,0,0.04);
+
+}
+
+.baine-marie-title, .shift-meals-title {
+
+text-align: center; font-size: 20px; font-weight: bold;
+
+color: #0071ce; margin-bottom: 16px;
+
+}
+
+.baine-marie-wrapper, .shift-table-wrapper {
+
+display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+
+}
+
+.baine-box, .shift-table {
+
+border: 2px solid #0071ce; border-radius: 10px;
+
+padding: 8px 12px; background: #fff;
+
+}
+
+.baine-title, .shift-table h3 {
+
+text-align: center; color: #004a99; font-weight: bold;
+
+margin-bottom: 6px; font-size: 14px;
+
+}
+
+.baine-entry, .meal-row {
+
+background: #eaf4fe; padding: 4px 6px; border-radius: 5px;
+
+margin-bottom: 4px; display: flex; justify-content: space-between;
+
+}
+
+.meal, .baine-entry-title {
+
+font-weight: 500; font-size: 12px;
+
+}
+
+.meal-count, .baine-count {
+
+background: #f0f8ff; padding: 1px 6px; border-radius: 5px;
+
+min-width: 24px; text-align: center; font-weight: bold;
+
+color: #0071ce; font-size: 12px;
+
+}
+
+footer {
+
+text-align: center; font-size: 13px;
+
+padding: 10px; background: #f8f8f8; color: #777;
+
+}
+</style>
+</head>
+<body>
+<img src="/bosch_images/supergraphic.png" alt="Bosch Top Line" class="full-width-line top-page-line"/>
+<header>
+    <div class="header-container">
+        <div>
+            <label>Select Canteen:
+                <select id="locationSelect" class="location-select">
+                    <option value="101">B101 (Yellow)</option>
+                    <option value="102">B101 (Green)</option>
+                    <option value="B102_canteen">B102</option>
+                </select>
+            </label>
+        </div>
+        <div class="header-center">
+            <h1 class="dashboard-title">Bosch Canteen Headcount</h1>
+        </div>
+        <div>
+            <img src="/bosch_images/bosch.svg" alt="Bosch Logo" class="logo-img" />
+        </div>
+    </div>
+</header>
+<p class="last-updated-headcount">
+
+    Last updated: <span id="lastUpdateTime">--:--</span> |
+
+    Total Headcount: <span id="headcountValue">--</span> |
+
+    Date: <span id="dateValue">--</span>
+</p>
+<main>
+    <div class="dashboard-grid">
+        <div class="baine-marie-container" id="baineMarieSection">
+            <div class="baine-marie-title">Baine Marie Count</div>
+            <div id="tablesContainer" class="baine-marie-wrapper"></div>
+        </div>
+        <div class="shift-meals-container">
+            <div class="shift-meals-title">Shift Meal Count</div>
+            <div class="shift-table-wrapper">
+                <div class="shift-table">
+                    <h3>First Shift</h3>
+                    <div class="meal-row"><div class="meal">Breakfast</div><div class="meal-count" id="firstShiftBreakfast">--</div></div>
+                    <div class="meal-row"><div class="meal">Lunch 1</div><div class="meal-count" id="firstShiftLunch1">--</div></div>
+                    <div class="meal-row"><div class="meal">Lunch 2</div><div class="meal-count" id="firstShiftLunch2">--</div></div>
+                </div>
+                <div class="shift-table">
+                    <h3>General Shift</h3>
+                    <div class="meal-row"><div class="meal">Breakfast</div><div class="meal-count" id="generalShiftBreakfast">--</div></div>
+                    <div class="meal-row"><div class="meal">Lunch 1</div><div class="meal-count" id="generalShiftLunch1">--</div></div>
+                    <div class="meal-row"><div class="meal">Lunch 2</div><div class="meal-count" id="generalShiftLunch2">--</div></div>
+                </div>
+                <div class="shift-table">
+                    <h3>Second Shift</h3>
+                    <div class="meal-row"><div class="meal">Snacks</div><div class="meal-count" id="secondShiftSnacks">--</div></div>
+                    <div class="meal-row"><div class="meal">Dinner 1</div><div class="meal-count" id="secondShiftDinner1">--</div></div>
+                    <div class="meal-row"><div class="meal">Dinner 2</div><div class="meal-count" id="secondShiftDinner2">--</div></div>
+                </div>
+                <div class="shift-table">
+                    <h3>Third Shift</h3>
+                    <div class="meal-row"><div class="meal">Coffee/Tea</div><div class="meal-count" id="nightShiftTea">--</div></div>
+                    <div class="meal-row"><div class="meal">Midnight Snacks</div><div class="meal-count" id="nightShiftMidnightSnacks">--</div></div>
+                    <div class="meal-row"><div class="meal">Breakfast</div><div class="meal-count" id="nightShiftBreakfast">--</div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</main>
+<footer> Bosch Canteen Management © 2025 </footer>
+<img src="/bosch_images/supergraphic.png" class="full-width-line bottom-page-line" />
+<script>
+
+document.addEventListener('DOMContentLoaded', () => {
+
+let selectedLocation = localStorage.getItem('selectedLocation') || '101';
+
+const locationSelect = document.getElementById('locationSelect');
+
+locationSelect.value = selectedLocation;
+
+function safe(val) {
+
+return val !== undefined && val !== null ? val : '--';
+
+}
+
+function renderLayout(queues) {
+
+const container = document.getElementById('tablesContainer');
+
+container.innerHTML = '';
+
+const isB101 = selectedLocation === "101" || selectedLocation === "102";
+
+const showAll = selectedLocation === "B102_canteen";
+
+const labels = [
+
+["baineMarie1_1", "Baine Marie 1.1"],
+
+["baineMarie1_2", "Baine Marie 1.2"],
+
+["baineMarie2_1", "Baine Marie 2.1"],
+
+["baineMarie2_2", "Baine Marie 2.2"],
+
+["baineMarie3_1", "Baine Marie 3.1"],
+
+["baineMarie3_2", "Baine Marie 3.2"],
+
+["baineMarie4_1", "Baine Marie 4.1"],
+
+["baineMarie4_2", "Baine Marie 4.2"]
+
+];
+
+for (let i = 0; i < 4; i++) {
+
+const first = labels[i * 2];
+
+const second = labels[i * 2 + 1];
+
+const allowedForB101 = ["baineMarie1_1", "baineMarie2_1", "baineMarie2_2"];
+
+if (isB101 && !allowedForB101.includes(first[0]) && !allowedForB101.includes(second[0])) {
+
+continue;
+
+}
+
+const q1 = safe(queues[first[0]]);
+
+const q2 = safe(queues[second[0]]);
+
+const showFirst = showAll || !isB101 || allowedForB101.includes(first[0]);
+
+const showSecond = showAll || !isB101 || allowedForB101.includes(second[0]);
+
+let content = `<div class="baine-title">Baine Marie ${i + 1}</div>`;
+
+if (showFirst) {
+
+content += `<div class="baine-entry">${first[1]} <span class="baine-count">${q1}</span></div>`;
+
+}
+
+if (showSecond) {
+
+content += `<div class="baine-entry">${second[1]} <span class="baine-count">${q2}</span></div>`;
+
+}
+
+const box = document.createElement('div');
+
+box.className = 'baine-box';
+
+box.innerHTML = content.trim();
+
+container.appendChild(box);
+
+}
+
+}
+
+function fetchData() {
+
+fetch(`/api/data/${selectedLocation}`)
+
+.then(res => res.json())
+
+.then(data => {
+
+document.getElementById('headcountValue').textContent = safe(data.totalHeadcount);
+
+document.getElementById('lastUpdateTime').textContent = safe(data.lastUpdatedTime);
+
+document.getElementById('dateValue').textContent = safe(data.date);
+
+// Baine Marie Data
+
+const baineData = {};
+
+for (let i = 1; i <= 4; i++) {
+
+for (let j = 1; j <= 2; j++) {
+
+const key = `baineMarie${i}_${j}`;
+
+baineData[key] = data[key];
+
+}
+
+}
+
+renderLayout(baineData);
+
+// Shift Meals Mapping
+
+const mealMap = {
+
+"firstShiftBreakfast": "firstShiftBreakfast",
+
+"firstShiftLunch": "firstShiftLunch1",
+
+"firstShiftSnacks": "firstShiftLunch2",
+
+"generalShiftBreakfast": "generalShiftBreakfast",
+
+"generalShiftLunch1": "generalShiftLunch1",
+
+"generalShiftLunch2": "generalShiftLunch2",
+
+"secondShiftSnacks": "secondShiftSnacks",
+
+"secondShiftDinner1": "secondShiftDinner1",
+
+"secondShiftDinner2": "secondShiftDinner2",
+
+"secondShiftTea": "nightShiftTea",
+
+"midnightSnacks": "nightShiftMidnightSnacks",
+
+"thirdShiftBreakfast": "nightShiftBreakfast"
+
+};
+
+for (const [apiKey, domId] of Object.entries(mealMap)) {
+
+const el = document.getElementById(domId);
+
+if (el) el.textContent = safe(data[apiKey]);
+
+}
+
+})
+
+.catch(err => {
+
+console.error("Error fetching:", err);
+
+});
+
+}
+
+locationSelect.addEventListener('change', () => {
+
+selectedLocation = locationSelect.value;
+
+localStorage.setItem('selectedLocation', selectedLocation);
+
+fetchData();
+
+});
+
+fetchData();
+
+setInterval(fetchData, 30000);
+
+});
+</script>
+</body>
+</html>
+

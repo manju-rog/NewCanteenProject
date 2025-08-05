@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bosch Canteen Headcount System</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        .header { color: #0066cc; }
+        .endpoint { background: #f5f5f5; padding: 10px; margin: 10px 0; border-radius: 5px; }
+        .method { font-weight: bold; color: #009900; }
+        .method.post { color: #ff6600; }
+    </style>
+</head>
+<body>
+    <h1 class="header">🍽️ Bosch Canteen Headcount System</h1>
+    <p>Sensor-based canteen management system for tracking plate lifts and meal counts.</p>
+    
+    <h2>📊 Available Endpoints:</h2>
+    
+    <div class="endpoint">
+        <span class="method">GET</span> <strong>/api/canteen/health</strong><br>
+        <small>Health check endpoint</small><br>
+        <a href="/api/canteen/health">Test Health Check</a>
+    </div>
+    
+    <div class="endpoint">
+        <span class="method">GET</span> <strong>/api/canteen/dashboard/{canteenId}</strong><br>
+        <small>Get dashboard data for a specific canteen (e.g., B102-Main)</small><br>
+        <a href="/api/canteen/dashboard/B102-Main">Test Dashboard - B102-Main</a>
+    </div>
+    
+    <div class="endpoint">
+        <span class="method post">POST</span> <strong>/api/canteen/sensor-data</strong><br>
+        <small>Endpoint for sensors to send plate lift data</small><br>
+        <code>
+        {<br>
+        &nbsp;&nbsp;"canteenId": "B102-Main",<br>
+        &nbsp;&nbsp;"bainemarie": "baineMarie1_1",<br>
+        &nbsp;&nbsp;"location": "101",<br>
+        &nbsp;&nbsp;"count": 25<br>
+        }
+        </code>
+    </div>
+    
+    <h2>🕐 Shift Timings:</h2>
+    <ul>
+        <li><strong>First Shift:</strong> Breakfast (05:30-06:00), Lunch (10:00-11:15)</li>
+        <li><strong>General Shift:</strong> Breakfast (07:15-07:45), Lunch (11:30-13:00)</li>
+        <li><strong>Second Shift:</strong> Snacks (13:30-14:00), Dinner (18:30-19:45)</li>
+        <li><strong>Third Shift:</strong> Tea (21:30-22:00), Snacks (02:00-02:30), Breakfast (06:00-06:20)</li>
+    </ul>
+    
+    <p><em>System automatically calculates headcount based on sensor data during these time slots.</em></p>
+</body>
+</html>
